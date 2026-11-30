@@ -177,7 +177,10 @@ private fun QuranSection(vm: AppViewModel, nav: NavController, key: String, titl
             item { SectionTitle("From the Prophet ﷺ") }
             items(MercyHadith.LIST) { h ->
                 SoftCard {
-                    Text("“${h.text}”", color = pal.text, fontSize = 14.sp, lineHeight = 21.sp)
+                    Text("“${h.text}”", color = pal.text, fontSize = 15.sp, lineHeight = 24.sp)
+                    if (h.en.isNotBlank()) {
+                        Text(h.en, color = pal.muted, fontSize = 12.sp, lineHeight = 18.sp, modifier = Modifier.padding(top = 6.dp))
+                    }
                     Text("— ${h.ref}", color = pal.muted, fontSize = 12.sp, modifier = Modifier.padding(top = 6.dp))
                 }
             }

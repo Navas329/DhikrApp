@@ -105,7 +105,15 @@ fun DuaCard(d: Dua, arabicSize: Int, onCount: () -> Unit) {
         Spacer(Modifier.height(6.dp))
         ArabicText(d.arabic, arabicSize)
         Spacer(Modifier.height(8.dp))
-        Text(d.body, color = pal.text, fontSize = 14.sp, lineHeight = 21.sp)
+        if (d.ml.isNotBlank()) {
+            Text("മലയാളം അർത്ഥം · AI translation", color = Gold, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(2.dp))
+            Text(d.ml, color = pal.text, fontSize = 15.sp, lineHeight = 24.sp)
+            Spacer(Modifier.height(8.dp))
+            Text(d.body, color = pal.muted, fontSize = 12.sp, lineHeight = 18.sp)
+        } else {
+            Text(d.body, color = pal.text, fontSize = 14.sp, lineHeight = 21.sp)
+        }
         if (d.ref.isNotBlank()) {
             HorizontalDivider(Modifier.padding(vertical = 8.dp), color = pal.soft)
             Text("📚 " + d.ref, color = pal.muted, fontSize = 12.sp, lineHeight = 17.sp)

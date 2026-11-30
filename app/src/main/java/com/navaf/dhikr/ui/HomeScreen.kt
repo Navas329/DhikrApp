@@ -140,7 +140,7 @@ fun HomeScreen(vm: AppViewModel, nav: NavController) {
             Spacer(Modifier.height(4.dp))
             ArabicText(dayDua.arabic.take(400), store.arabicSize - 2)
             Spacer(Modifier.height(6.dp))
-            Text(dayDua.body.take(500), color = pal.text, fontSize = 13.sp, lineHeight = 19.sp)
+            Text(dayDua.meaning.take(500), color = pal.text, fontSize = 13.sp, lineHeight = 19.sp)
             if (dayDua.count > 1) Text("Recite ×${dayDua.count}", color = Gold, fontSize = 12.sp)
             Text("📚 " + dayDua.ref.take(160), color = pal.muted, fontSize = 11.sp, modifier = Modifier.padding(top = 6.dp))
         }

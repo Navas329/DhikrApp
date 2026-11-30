@@ -121,7 +121,7 @@ object Reminders {
             pick < 6 -> {
                 val (ch, d) = Hisn.reminderPool(ctx).random(random)
                 val times = if (d.count > 1) " (×${d.count})" else ""
-                Triple("📿 ${ch.title}$times", d.arabic + "\n\n" + d.body.take(600), "chapter/${ch.id}")
+                Triple("📿 ${ch.title}$times", d.arabic + "\n\n" + d.meaning.take(600), "chapter/${ch.id}")
             }
             pick < 8 -> {
                 val h = MercyHadith.LIST.random(random)

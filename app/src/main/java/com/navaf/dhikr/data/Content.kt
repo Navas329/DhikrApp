@@ -10,7 +10,11 @@ data class Dua(
     val body: String,      // transliteration + English translation (as in the source)
     val ref: String,       // hadith reference / notes
     val count: Int,        // how many times to recite (1 if not stated)
-)
+    val ml: String = "",   // Malayalam meaning (AI translation of the English)
+) {
+    /** Malayalam meaning when available, otherwise the original English. */
+    val meaning: String get() = ml.ifBlank { body }
+}
 
 data class Chapter(val id: Int, val title: String, val items: List<Dua>)
 
@@ -38,7 +42,7 @@ object Hisn {
                 title = c.getString("title"),
                 items = (0 until items.length()).map { j ->
                     val d = items.getJSONObject(j)
-                    Dua(d.getInt("n"), d.getString("arabic"), d.getString("body"), d.getString("ref"), d.getInt("count"))
+                    Dua(d.getInt("n"), d.getString("arabic"), d.getString("body"), d.getString("ref"), d.getInt("count"), d.optString("ml", ""))
                 },
             )
         }
@@ -138,30 +142,39 @@ object QuranLists {
 }
 
 /** Hadith about Allah's mercy and the Prophet's ﷺ intercession (English: sunnah.com translations). */
-data class Hadith(val text: String, val ref: String)
+/** text = Malayalam meaning (AI translation), en = published English. */
+data class Hadith(val text: String, val ref: String, val en: String = "")
 
 object MercyHadith {
     val LIST = listOf(
         Hadith(
+            "അല്ലാഹു കാരുണ്യത്തെ നൂറ് ഭാഗങ്ങളാക്കി. അതിൽ തൊണ്ണൂറ്റിയൊമ്പത് ഭാഗങ്ങൾ അവൻ തന്റെ പക്കൽ സൂക്ഷിച്ചു; ഒരു ഭാഗം ഭൂമിയിലേക്ക് ഇറക്കി. " +
+                "ആ ഒരൊറ്റ ഭാഗം കൊണ്ടാണ് സൃഷ്ടികൾ പരസ്പരം കരുണ കാണിക്കുന്നത് — കുതിര തന്റെ കുഞ്ഞിനെ ചവിട്ടാതിരിക്കാൻ കുളമ്പ് ഉയർത്തുന്നതു പോലും അതുകൊണ്ടാണ്.",
+            "Sahih al-Bukhari 6000",
             "Allah divided Mercy into one hundred parts. He kept ninety nine parts with Him and sent down one part to the earth, " +
                 "and because of that, its one single part, His Creations are merciful to each other, so that even the mare lifts up " +
                 "its hoofs away from its baby animal, lest it should trample on it.",
-            "Sahih al-Bukhari 6000",
         ),
         Hadith(
-            "…and Allah has reserved ninety nine parts of mercy with which He would treat His servants on the Day of Resurrection.",
+            "…കാരുണ്യത്തിന്റെ തൊണ്ണൂറ്റിയൊമ്പത് ഭാഗങ്ങൾ അല്ലാഹു മാറ്റിവെച്ചിരിക്കുന്നു; ഖിയാമത്ത് നാളിൽ അതുകൊണ്ട് അവൻ തന്റെ ദാസന്മാരോട് പെരുമാറും.",
             "Sahih Muslim 2752c",
+            "…and Allah has reserved ninety nine parts of mercy with which He would treat His servants on the Day of Resurrection.",
         ),
         Hadith(
+            "അല്ലാഹുവിന്റെ പക്കലുള്ള കാരുണ്യം മുഴുവൻ സത്യനിഷേധി അറിഞ്ഞിരുന്നെങ്കിൽ സ്വർഗ്ഗത്തെക്കുറിച്ച് അവൻ നിരാശനാകുമായിരുന്നില്ല. " +
+                "അല്ലാഹുവിന്റെ പക്കലുള്ള ശിക്ഷ മുഴുവൻ സത്യവിശ്വാസി അറിഞ്ഞിരുന്നെങ്കിൽ നരകത്തിൽ നിന്ന് താൻ സുരക്ഷിതനാണെന്ന് അവൻ കരുതുമായിരുന്നില്ല.",
+            "Sahih al-Bukhari 6469",
             "Had the non-believer known of all the Mercy which is in the Hands of Allah, he would not lose hope of entering Paradise, " +
                 "and had the believer known of all the punishment which is present with Allah, he would not consider himself safe from the Hell-Fire.",
-            "Sahih al-Bukhari 6469",
         ),
         Hadith(
+            "ഓരോ നബിക്കും സ്വീകരിക്കപ്പെടുന്ന ഒരു പ്രാർത്ഥനയുണ്ട്; എല്ലാ നബിമാരും അത് (ഇഹലോകത്ത്) വേഗം ഉപയോഗിച്ചു. എന്നാൽ ഞാൻ എന്റെ പ്രാർത്ഥന " +
+                "ഖിയാമത്ത് നാളിൽ എന്റെ ഉമ്മത്തിനുള്ള ശഫാഅത്തിനായി മാറ്റിവെച്ചിരിക്കുന്നു. അല്ലാഹു ഉദ്ദേശിച്ചാൽ, അല്ലാഹുവിനോട് ഒന്നിനെയും പങ്കുചേർക്കാതെ " +
+                "മരിക്കുന്ന എന്റെ ഉമ്മത്തിലെ എല്ലാവർക്കും അത് ലഭിക്കും.",
+            "Sahih Muslim 199a",
             "There is for every apostle a prayer which is granted, but every prophet showed haste in his prayer. I have, however, " +
                 "reserved my prayer for the intercession of my Ummah on the Day of Resurrection, and it would be granted, if Allah so " +
                 "willed, in case of everyone amongst my Ummah provided he dies without associating anything with Allah.",
-            "Sahih Muslim 199a",
         ),
     )
 }
